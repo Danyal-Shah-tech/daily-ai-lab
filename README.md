@@ -1,0 +1,48 @@
+# daily-ai-lab
+
+[![CI](https://github.com/Danyal-Shah-tech/daily-ai-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Danyal-Shah-tech/daily-ai-lab/actions/workflows/ci.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+One small, tested piece of work a day in NLP, machine learning, algorithms and tooling.
+Each entry is written from scratch, type-hinted, documented, and checked by `ruff` and
+`pytest` in CI.
+
+## Layout
+
+| Folder | What goes there |
+|---|---|
+| [`nlp/`](nlp/) | Small NLP implementations: tokenizers, TF-IDF, embeddings, text classifiers |
+| [`ml/`](ml/) | From-scratch ML algorithms and small experiments with plots |
+| [`dsa/`](dsa/) | Algorithm solutions with complexity analysis |
+| [`papers/`](papers/) | Short paper notes plus a minimal reproduction of one idea |
+| [`tools/`](tools/) | Small CLI utilities: data cleaning, eval scripts, prompt helpers |
+| [`log/`](log/LEARNING_LOG.md) | `LEARNING_LOG.md`, one dated entry per day |
+| [`tests/`](tests/) | pytest suites mirroring the folders above |
+
+Weekly rhythm: Mon NLP · Tue DSA · Wed ML · Thu paper · Fri tooling · Sat quality pass ·
+Sun weekly summary.
+
+## Index
+
+| Date | Topic | Folder | Link |
+|---|---|---|---|
+| 2026-12-08 | Levenshtein edit distance, alignment backtrace and word error rate | dsa | [edit_distance.py](dsa/edit_distance.py) |
+
+## Run locally
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+ruff check . && ruff format --check .
+pytest
+```
+
+## Datasets
+
+Only public datasets are used (scikit-learn built-ins, Hugging Face `datasets`, UCI). Each
+entry that uses one cites it in its docstring and in the learning log.
+
+## License
+
+[MIT](LICENSE)
