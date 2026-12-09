@@ -2,6 +2,22 @@
 
 One entry per day, newest first.
 
+## 2026-12-09 (Wed): ML, softmax regression from scratch
+
+**Built:** [`ml/softmax_regression.py`](../ml/softmax_regression.py), a multinomial logistic
+regression in NumPy with L2 regularisation and full-batch gradient descent. It is trained on
+the scikit-learn digits dataset (a copy of the UCI ML hand-written digits test set) and
+reaches 97.1% test accuracy on a stratified 25% hold-out. The loss curve is saved to
+[`ml/softmax_loss.png`](../ml/softmax_loss.png). Tests check the analytic gradient against
+central finite differences.
+
+**Key idea:** with softmax and cross-entropy together, the gradient with respect to the
+logits is simply `probs - one_hot(y)`, so backprop is a single matrix product.
+
+**Learned:** subtracting each row's max logit before `exp` changes nothing mathematically,
+but without it a logit of 1000 overflows to `inf` and the probabilities become `nan`. The
+doctest covers exactly that case.
+
 ## 2026-12-08 (Tue): DSA, Levenshtein edit distance
 
 **Built:** [`dsa/edit_distance.py`](../dsa/edit_distance.py). It has a two-row

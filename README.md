@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-09 | Softmax regression from scratch on sklearn digits, with loss curve | ml | [softmax_regression.py](ml/softmax_regression.py) |
 | 2026-12-08 | Levenshtein edit distance, alignment backtrace and word error rate | dsa | [edit_distance.py](dsa/edit_distance.py) |
 
 ## Run locally
