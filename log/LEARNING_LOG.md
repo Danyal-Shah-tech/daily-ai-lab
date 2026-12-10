@@ -2,6 +2,23 @@
 
 One entry per day, newest first.
 
+## 2026-12-10 (Thu): Paper note, Exclusive Self Attention
+
+**Built:** a note on Zhai, *Exclusive Self Attention* (arXiv:2603.09078, 2026) in
+[`papers/exclusive_self_attention.md`](../papers/exclusive_self_attention.md), plus a NumPy
+reproduction in [`papers/exclusive_self_attention.py`](../papers/exclusive_self_attention.py).
+The reproduction has causal attention, XSA's projection, and the paper's
+"attention similarity bias" metric, cos(y_i, v_i). With correlated synthetic values,
+standard attention scores 0.85 on that metric and XSA scores 0.
+
+**Key idea:** the residual path already carries the token itself, so each head's output
+keeps only the part orthogonal to the token's own value and spends its capacity on context.
+
+**Learned:** my first version of the metric was slightly off from zero for XSA. The cause
+was the first token: with a causal mask it attends only to itself, so XSA removes its
+entire output, and the cosine of a near-zero vector is just noise. I now skip zero outputs
+in the metric, and a test checks this case.
+
 ## 2026-12-09 (Wed): ML, softmax regression from scratch
 
 **Built:** [`ml/softmax_regression.py`](../ml/softmax_regression.py), a multinomial logistic
