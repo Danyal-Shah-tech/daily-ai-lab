@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-11 | WER/CER evaluation CLI (corpus-weighted, JSON output) | tools | [wer_eval.py](tools/wer_eval.py) |
 | 2026-12-10 | Paper note: Exclusive Self Attention (XSA), with a NumPy reproduction | papers | [exclusive_self_attention.md](papers/exclusive_self_attention.md) |
 | 2026-12-09 | Softmax regression from scratch on sklearn digits, with loss curve | ml | [softmax_regression.py](ml/softmax_regression.py) |
 | 2026-12-08 | Levenshtein edit distance, alignment backtrace and word error rate | dsa | [edit_distance.py](dsa/edit_distance.py) |

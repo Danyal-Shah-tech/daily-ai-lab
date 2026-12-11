@@ -2,6 +2,23 @@
 
 One entry per day, newest first.
 
+## 2026-12-11 (Fri): Tooling, WER/CER evaluation CLI
+
+**Built:** [`tools/wer_eval.py`](../tools/wer_eval.py), a command-line scorer for
+speech-recognition or OCR output. It reads a references file and a hypotheses file (one
+line each, aligned by line), optionally normalises case and punctuation, and reports the
+corpus WER or CER, the worst lines, and optional JSON. Run it with
+`python -m tools.wer_eval refs.txt hyps.txt [--cer] [--json]`. It reuses Tuesday's
+`dsa/edit_distance.py`, and tests cover normalisation, CER, mismatched files and the CLI's
+exit codes.
+
+**Key idea:** corpus error rate is total edits over total reference length. Averaging the
+per-line rates would weight a one-word line the same as a long one.
+
+**Learned:** the test for this shows how far the two disagree. A one-word miss next to a
+perfect ten-word line gives a line mean of 50% but a true corpus WER of about 9%. That gap
+is easy to report by mistake.
+
 ## 2026-12-10 (Thu): Paper note, Exclusive Self Attention
 
 **Built:** a note on Zhai, *Exclusive Self Attention* (arXiv:2603.09078, 2026) in
