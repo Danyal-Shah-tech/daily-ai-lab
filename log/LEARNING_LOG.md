@@ -2,6 +2,24 @@
 
 One entry per day, newest first.
 
+## 2026-12-12 (Sat): Quality pass on softmax regression
+
+**Improved:** [`ml/softmax_regression.py`](../ml/softmax_regression.py) from Wednesday.
+Bad input used to fail with confusing errors: predicting before `fit()` raised an
+`AttributeError`, and mismatched or non-integer labels gave numpy `IndexError`s. It now
+validates shapes, labels and hyperparameters and raises errors that say what's wrong. It
+also checks the feature count at prediction time. I added a `score()` method and an
+optional `n_classes`, which keeps the output width fixed when a training split is missing
+the highest class. There are 7 new test cases, and the digits experiment still reaches
+97.1%.
+
+**Key idea:** validate at the public entry points (`fit`, `predict_proba`, `score`) and
+keep the numerical core assuming clean arrays.
+
+**Learned:** labels like `[0, 2, 2]` were silently accepted as a 3-class problem with an
+unused class 1. That's harmless here, but a split missing class 2 would shrink the output
+layer. Making `n_classes` explicit avoids this.
+
 ## 2026-12-11 (Fri): Tooling, WER/CER evaluation CLI
 
 **Built:** [`tools/wer_eval.py`](../tools/wer_eval.py), a command-line scorer for

@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-12 | Quality pass: input validation, `score()` and `n_classes` for softmax regression | ml | [softmax_regression.py](ml/softmax_regression.py) |
 | 2026-12-11 | WER/CER evaluation CLI (corpus-weighted, JSON output) | tools | [wer_eval.py](tools/wer_eval.py) |
 | 2026-12-10 | Paper note: Exclusive Self Attention (XSA), with a NumPy reproduction | papers | [exclusive_self_attention.md](papers/exclusive_self_attention.md) |
 | 2026-12-09 | Softmax regression from scratch on sklearn digits, with loss curve | ml | [softmax_regression.py](ml/softmax_regression.py) |

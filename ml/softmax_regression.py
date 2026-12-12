@@ -45,11 +45,24 @@ class SoftmaxRegression:
     l2: float = 1e-3
     W: FloatArray = field(init=False, repr=False)
     b: FloatArray = field(init=False, repr=False)
+    n_classes: int | None = None
     loss_history: list[float] = field(init=False, default_factory=list)
 
+    def __post_init__(self) -> None:
+        if self.lr <= 0 or self.epochs < 1 or self.l2 < 0:
+            raise ValueError("need lr > 0, epochs >= 1 and l2 >= 0")
+
     def fit(self, X: FloatArray, y: NDArray[np.int_]) -> SoftmaxRegression:
+        """Fit on features ``X`` (n, d) and integer labels ``y`` (n,) in ``[0, k)``.
+
+        ``k`` is ``n_classes`` if given, otherwise ``max(y) + 1``. Passing
+        ``n_classes`` keeps the output width fixed when a split misses a class.
+        """
+        X, y = _check_xy(X, y)
         n, d = X.shape
-        k = int(y.max()) + 1
+        k = self.n_classes if self.n_classes is not None else int(y.max()) + 1
+        if y.max() >= k:
+            raise ValueError(f"label {int(y.max())} out of range for n_classes={k}")
         self.W = np.zeros((d, k))
         self.b = np.zeros(k)
         onehot = np.eye(k)[y]
@@ -64,10 +77,41 @@ class SoftmaxRegression:
         return self
 
     def predict_proba(self, X: FloatArray) -> FloatArray:
+        """Class probabilities, shape (n, k)."""
+        if not hasattr(self, "W"):
+            raise RuntimeError("model is not fitted yet; call fit() first")
+        X = np.asarray(X, dtype=np.float64)
+        if X.ndim != 2 or X.shape[1] != self.W.shape[0]:
+            raise ValueError(f"expected X with {self.W.shape[0]} features, got shape {X.shape}")
         return softmax(X @ self.W + self.b)
 
     def predict(self, X: FloatArray) -> NDArray[np.int_]:
+        """Most likely class per row."""
         return self.predict_proba(X).argmax(axis=1)
+
+    def score(self, X: FloatArray, y: NDArray[np.int_]) -> float:
+        """Mean accuracy on ``(X, y)``."""
+        X, y = _check_xy(X, y)
+        return float((self.predict(X) == y).mean())
+
+
+def _check_xy(X: FloatArray, y: NDArray[np.int_]) -> tuple[FloatArray, NDArray[np.int_]]:
+    """Validate shapes and labels; return float features and int labels."""
+    X = np.asarray(X, dtype=np.float64)
+    y = np.asarray(y)
+    if X.ndim != 2:
+        raise ValueError(f"X must be 2-D (n_samples, n_features), got shape {X.shape}")
+    if y.ndim != 1 or len(y) != len(X):
+        raise ValueError(f"y must be 1-D with {len(X)} labels, got shape {y.shape}")
+    if len(y) == 0:
+        raise ValueError("cannot fit on an empty dataset")
+    if not np.issubdtype(y.dtype, np.integer):
+        if not np.all(np.equal(np.mod(y, 1), 0)):
+            raise ValueError("labels must be integers")
+        y = y.astype(np.int64)
+    if y.min() < 0:
+        raise ValueError("labels must be non-negative")
+    return X, y
 
 
 def run_experiment(plot_path: str = "ml/softmax_loss.png") -> float:
@@ -84,7 +128,7 @@ def run_experiment(plot_path: str = "ml/softmax_loss.png") -> float:
     X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
     scaler = StandardScaler().fit(X_tr)
     model = SoftmaxRegression().fit(scaler.transform(X_tr), y_tr)
-    acc = float((model.predict(scaler.transform(X_te)) == y_te).mean())
+    acc = model.score(scaler.transform(X_te), y_te)
 
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.plot(model.loss_history)
