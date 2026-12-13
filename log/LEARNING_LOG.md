@@ -2,6 +2,36 @@
 
 One entry per day, newest first.
 
+## 2026-12-13 (Sun): Weekly summary, week 1
+
+**This week (Dec 8 to 13):**
+
+| Day | Area | Entry | Tests added |
+|---|---|---|---|
+| Tue | DSA | Levenshtein distance, alignment backtrace, WER | 14 |
+| Wed | ML | Softmax regression from scratch, 97.1% on sklearn digits | 4 |
+| Thu | Papers | Exclusive Self Attention (arXiv:2603.09078) note + NumPy reproduction | 5 |
+| Fri | Tools | `wer_eval` CLI for corpus-weighted WER/CER | 5 |
+| Sat | Quality | Input validation, `score()` and `n_classes` for softmax regression | 7 |
+| Sun | Tools | `check_index`: README index vs log consistency, run by the test suite | 3 |
+
+Thirty-eight tests now run in CI with ruff lint and format checks.
+
+**Threads that connect:** edit distance turned out to be a foundation. The WER metric from
+Tuesday became Friday's evaluation CLI. Wednesday's softmax regression and Thursday's
+attention paper share the same softmax, along with the same max-subtraction trick for
+numerical stability.
+
+**Built today:** [`tools/check_index.py`](../tools/check_index.py). It checks that every
+dated log entry has a README index row and the reverse, that every index link points to a
+real file, and that the folder column matches the link. A test runs it on the real repo, so
+CI fails if a day's entry is pushed without updating the index.
+
+**Takeaways for next week:** writing an independent check (a naive oracle or finite
+differences) caught a real mistake twice this week, once in a test expectation and once in
+a metric. Next week: an NLP tokenizer (BPE) on Monday, and the tokenizer could feed later
+TF-IDF and classifier entries.
+
 ## 2026-12-12 (Sat): Quality pass on softmax regression
 
 **Improved:** [`ml/softmax_regression.py`](../ml/softmax_regression.py) from Wednesday.

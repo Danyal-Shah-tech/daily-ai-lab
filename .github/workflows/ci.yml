@@ -18,5 +18,7 @@ jobs:
         run: ruff check .
       - name: Format check
         run: ruff format --check .
+      - name: README index check
+        run: python -m tools.check_index
       - name: Test
         run: pytest -q
