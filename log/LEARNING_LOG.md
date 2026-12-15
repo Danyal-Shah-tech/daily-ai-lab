@@ -2,6 +2,23 @@
 
 One entry per day, newest first.
 
+## 2026-12-15 (Tue): DSA, trie with top-k autocomplete
+
+**Built:** [`dsa/trie_autocomplete.py`](../dsa/trie_autocomplete.py), a character trie that
+stores word frequencies and returns the `k` most frequent completions of a prefix, with
+ties broken alphabetically. The completion search walks the prefix's subtree while a
+size-`k` min-heap keeps only the best candidates. Tests compare it against a brute-force
+sort on a random 400-word corpus, across prefixes and values of `k`.
+
+**Key idea:** keeping a bounded heap costs O(m log k) instead of O(m log m) for sorting all
+m matches. Production autocomplete goes further and caches each node's top-k, so a lookup
+is O(prefix length) and the cost moves to updates.
+
+**Learned:** Python's `heapq` is a min-heap, so the heap top must be the *worst* candidate.
+Expressing "higher count, then alphabetically earlier" as a single ordering needed a small
+key class with a custom `__lt__`. Negating the count alone doesn't handle the alphabetical
+tie-break.
+
 ## 2026-12-13 (Sun): Weekly summary, week 1
 
 **This week (Dec 8 to 13):**
