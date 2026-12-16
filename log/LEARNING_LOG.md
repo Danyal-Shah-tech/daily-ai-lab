@@ -2,6 +2,26 @@
 
 One entry per day, newest first.
 
+## 2026-12-16 (Wed): ML, k-means with k-means++ seeding
+
+**Built:** [`ml/kmeans.py`](../ml/kmeans.py), Lloyd's k-means in NumPy with random or
+k-means++ initialisation. The distance matrix is computed with the expansion
+`|x|² - 2x·c + |c|²`, so there's no (n, k, d) tensor, and an empty cluster keeps its
+previous centroid. The experiment uses the scikit-learn iris dataset (Fisher, 1936; UCI)
+and saves an elbow plot to [`ml/kmeans_elbow.png`](../ml/kmeans_elbow.png); the bend is at
+k = 3, matching the three species. Tests check the distance formula against a direct
+computation, cluster recovery up to label permutation, k-means++ spreading, and argument
+errors.
+
+**Key idea:** k-means only finds a local optimum, so where it starts matters. k-means++
+picks each new centre with probability proportional to its squared distance from the
+centres already chosen, which spreads the starting points out.
+
+**Learned:** over 500 seeds on iris with k = 3, random seeding ended in a worse local
+optimum (inertia about 143 instead of 78.85) 18.6% of the time, and k-means++ 8.4% of the
+time. That halves the failure rate but doesn't remove it, which is why libraries run
+several restarts (`n_init`) and keep the best.
+
 ## 2026-12-15 (Tue): DSA, trie with top-k autocomplete
 
 **Built:** [`dsa/trie_autocomplete.py`](../dsa/trie_autocomplete.py), a character trie that
