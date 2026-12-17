@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-17 | Paper note: RMNP (row normalization vs Muon orthogonalization), NumPy check | papers | [rmnp.md](papers/rmnp.md) |
 | 2026-12-16 | K-means with k-means++ seeding on iris, elbow plot and local-optimum rates | ml | [kmeans.py](ml/kmeans.py) |
 | 2026-12-15 | Trie with frequency-ranked top-k autocomplete (heap) | dsa | [trie_autocomplete.py](dsa/trie_autocomplete.py) |
 | 2026-12-13 | Weekly summary + README index checker (runs in CI) | tools | [check_index.py](tools/check_index.py) |

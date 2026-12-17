@@ -2,6 +2,23 @@
 
 One entry per day, newest first.
 
+## 2026-12-17 (Thu): Paper note, RMNP vs Muon
+
+**Built:** a note on Deng et al., *RMNP: Row-Momentum Normalized Preconditioning*
+(arXiv:2603.20527, 2026) in [`papers/rmnp.md`](../papers/rmnp.md), plus
+[`papers/rmnp.py`](../papers/rmnp.py). The code has the exact polar factor (via SVD), Muon's
+quintic Newton-Schulz iteration, and RMNP's row normalization. It measures how closely each
+matches true orthogonalization as the rows of the matrix become more correlated.
+
+**Key idea:** orthogonalization is `(V Vᵀ)^(-1/2) V`. Keeping only the diagonal of `V Vᵀ`
+turns this into "divide each row by its norm", which drops the cost from O(mn·min(m,n)) to
+O(mn). It's exact when the rows are orthogonal.
+
+**Learned:** the approximation depends heavily on row correlation. Its cosine with the exact
+update is 0.97 for independent rows and 0.40 when rows share a strong direction, while
+Newton-Schulz stays around 0.98 throughout. The method's benefit therefore depends on the
+paper's empirical finding that Transformer momenta keep their rows nearly uncorrelated.
+
 ## 2026-12-16 (Wed): ML, k-means with k-means++ seeding
 
 **Built:** [`ml/kmeans.py`](../ml/kmeans.py), Lloyd's k-means in NumPy with random or
