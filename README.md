@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-18 | Classification report CLI: per-class P/R/F1, macro/weighted/micro, confusion matrix | tools | [clf_report.py](tools/clf_report.py) |
 | 2026-12-17 | Paper note: RMNP (row normalization vs Muon orthogonalization), NumPy check | papers | [rmnp.md](papers/rmnp.md) |
 | 2026-12-16 | K-means with k-means++ seeding on iris, elbow plot and local-optimum rates | ml | [kmeans.py](ml/kmeans.py) |
 | 2026-12-15 | Trie with frequency-ranked top-k autocomplete (heap) | dsa | [trie_autocomplete.py](dsa/trie_autocomplete.py) |

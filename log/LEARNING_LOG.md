@@ -2,6 +2,26 @@
 
 One entry per day, newest first.
 
+## 2026-12-18 (Fri): Tooling, classification report CLI
+
+**Built:** [`tools/clf_report.py`](../tools/clf_report.py), a standard-library-only command
+line tool. It reads a CSV of gold and predicted labels and prints per-class precision,
+recall, F1 and support, the macro, weighted and micro averages, accuracy and a confusion
+matrix, with optional JSON. Run it with
+`python -m tools.clf_report preds.csv [--true col --pred col] [--json]`. The tests check
+every number against scikit-learn on 20 random label sets, including a class that appears
+only in predictions.
+
+**Key idea:** the three averages answer different questions. Macro asks how good the model
+is per class, so rare classes count fully. Weighted asks how good it is per example, by
+class. Micro pools all decisions, and for single-label data it collapses to plain
+accuracy.
+
+**Learned:** the order of labels matters as much as the formulas. The first comparison is
+only meaningful if the confusion-matrix rows and columns use the same label order on both
+sides, so the tool uses the sorted union of gold and predicted labels and passes that same
+list to scikit-learn. Without that, a predicted-only class would shift every column.
+
 ## 2026-12-17 (Thu): Paper note, RMNP vs Muon
 
 **Built:** a note on Deng et al., *RMNP: Row-Momentum Normalized Preconditioning*
