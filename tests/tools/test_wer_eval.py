@@ -45,3 +45,26 @@ def test_cli_reports_error_exit_code(tmp_path: Path) -> None:
     ref.write_text("a\nb\n", encoding="utf-8")
     hyp.write_text("a\n", encoding="utf-8")
     assert main([str(ref), str(hyp)]) == 2
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("it’s done.", "its done"),  # curly apostrophe matches ASCII one
+        ("it's done", "its done"),
+        ("“Quoted” — text…", "quoted text"),
+        ("state-of-the-art", "state of the art"),
+        ("Straße STRASSE", "strasse strasse"),
+        ("ＦＵＬＬ width", "full width"),  # NFKC folds full-width letters
+        ("Привет, мир!", "привет мир"),  # non-Latin letters are kept
+    ],
+)
+def test_unicode_normalization(raw: str, expected: str) -> None:
+    assert normalize(raw) == expected
+
+
+def test_curly_vs_straight_punctuation_is_not_an_error() -> None:
+    [s] = score_lines(["“It’s fine,” she said."], ['"It\'s fine," she said'])
+    assert s.edits == 0
+    [raw] = score_lines(["it’s"], ["it's"], norm=False)
+    assert raw.edits == 1  # --no-normalize still sees the difference

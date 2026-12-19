@@ -7,7 +7,7 @@ Usage::
     python -m tools.wer_eval refs.txt hyps.txt --json     # machine-readable output
 
 Both files hold one utterance per line, aligned by line number. Text is
-lower-cased and punctuation stripped by default (``--no-normalize`` keeps it).
+case-folded and Unicode punctuation stripped by default (``--no-normalize`` keeps it).
 
 Corpus error rate is total edits / total reference units, *not* the mean of
 per-line rates. The mean would let a one-word line count as much as a
@@ -20,14 +20,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import string
 import sys
+import unicodedata
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from dsa.edit_distance import edit_distance
-
-_PUNCT = str.maketrans("", "", string.punctuation)
 
 
 @dataclass(frozen=True)
@@ -42,8 +40,27 @@ class LineScore:
 
 
 def normalize(text: str) -> str:
-    """Lower-case, drop ASCII punctuation, collapse whitespace."""
-    return " ".join(text.lower().translate(_PUNCT).split())
+    """Unicode-aware normalisation for scoring.
+
+    1. NFKC, so compatibility forms match (full-width letters, "…" becomes "...").
+    2. ``casefold`` (stronger than ``lower``: "Straße" and "STRASSE" both become "strasse").
+    3. Dashes (Unicode category Pd: "-", "–", "—") become spaces, so
+       "state-of-the-art" scores as four words.
+    4. All other punctuation (categories P*, e.g. curly quotes) is deleted, so
+       "it’s" and "it's" both become "its".
+    5. Whitespace is collapsed.
+
+    >>> normalize("“Hello,” she said — it’s fine…")
+    'hello she said its fine'
+    """
+    out = []
+    for ch in unicodedata.normalize("NFKC", text).casefold():
+        cat = unicodedata.category(ch)
+        if cat == "Pd":
+            out.append(" ")
+        elif not cat.startswith("P"):
+            out.append(ch)
+    return " ".join("".join(out).split())
 
 
 def units(text: str, cer: bool) -> list[str]:

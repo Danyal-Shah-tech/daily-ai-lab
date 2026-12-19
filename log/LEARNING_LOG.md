@@ -2,6 +2,24 @@
 
 One entry per day, newest first.
 
+## 2026-12-19 (Sat): Quality pass on the WER tool's normalization
+
+**Improved:** [`tools/wer_eval.py`](../tools/wer_eval.py) from Dec 11. Normalization used to
+strip only ASCII punctuation, so curly quotes, em-dashes and "…" survived. As a result,
+`it’s` against `it's` counted as a word error, and that's exactly the kind of text speech
+and OCR systems produce. It now applies Unicode NFKC, then `casefold`, turns every dash
+(category Pd) into a space, and deletes all other Unicode punctuation. Nine new test cases
+cover curly versus straight quotes, hyphenated words, German ß, full-width letters and
+Cyrillic, and confirm that `--no-normalize` still reports the difference.
+
+**Key idea:** decide by Unicode category rather than listing characters, so every quote
+and dash in every script is handled the same way.
+
+**Learned:** two subtle choices matter here. `casefold()` differs from `lower()` (ß becomes
+"ss"), and dashes have to become spaces while apostrophes are deleted. If apostrophes
+became spaces too, "it's" would turn into two words and inflate the error count for the
+opposite reason.
+
 ## 2026-12-18 (Fri): Tooling, classification report CLI
 
 **Built:** [`tools/clf_report.py`](../tools/clf_report.py), a standard-library-only command
