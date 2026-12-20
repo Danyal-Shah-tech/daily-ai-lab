@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-20 | Weekly summary + generated "By folder" README section, checked in CI | tools | [check_index.py](tools/check_index.py) |
 | 2026-12-19 | Quality pass: Unicode-aware text normalization for the WER/CER tool | tools | [wer_eval.py](tools/wer_eval.py) |
 | 2026-12-18 | Classification report CLI: per-class P/R/F1, macro/weighted/micro, confusion matrix | tools | [clf_report.py](tools/clf_report.py) |
 | 2026-12-17 | Paper note: RMNP (row normalization vs Muon orthogonalization), NumPy check | papers | [rmnp.md](papers/rmnp.md) |
@@ -38,6 +39,28 @@ Sun weekly summary.
 | 2026-12-10 | Paper note: Exclusive Self Attention (XSA), with a NumPy reproduction | papers | [exclusive_self_attention.md](papers/exclusive_self_attention.md) |
 | 2026-12-09 | Softmax regression from scratch on sklearn digits, with loss curve | ml | [softmax_regression.py](ml/softmax_regression.py) |
 | 2026-12-08 | Levenshtein edit distance, alignment backtrace and word error rate | dsa | [edit_distance.py](dsa/edit_distance.py) |
+
+## By folder
+
+<!-- by-folder:start -->
+**ml/**
+- [softmax_regression.py](ml/softmax_regression.py): Softmax regression from scratch on sklearn digits, with loss curve
+- [kmeans.py](ml/kmeans.py): K-means with k-means++ seeding on iris, elbow plot and local-optimum rates
+
+**dsa/**
+- [edit_distance.py](dsa/edit_distance.py): Levenshtein edit distance, alignment backtrace and word error rate
+- [trie_autocomplete.py](dsa/trie_autocomplete.py): Trie with frequency-ranked top-k autocomplete (heap)
+
+**papers/**
+- [exclusive_self_attention.md](papers/exclusive_self_attention.md): Paper note: Exclusive Self Attention (XSA), with a NumPy reproduction
+- [rmnp.md](papers/rmnp.md): Paper note: RMNP (row normalization vs Muon orthogonalization), NumPy check
+
+**tools/**
+- [wer_eval.py](tools/wer_eval.py): WER/CER evaluation CLI (corpus-weighted, JSON output)
+- [check_index.py](tools/check_index.py): Weekly summary + README index checker (runs in CI)
+- [clf_report.py](tools/clf_report.py): Classification report CLI: per-class P/R/F1, macro/weighted/micro, confusion matrix
+
+<!-- by-folder:end -->
 
 ## Run locally
 

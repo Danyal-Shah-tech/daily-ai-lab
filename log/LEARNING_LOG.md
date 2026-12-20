@@ -2,6 +2,36 @@
 
 One entry per day, newest first.
 
+## 2026-12-20 (Sun): Weekly summary, week 2
+
+**This week (Dec 14 to 20):**
+
+| Day | Area | Entry | Tests added |
+|---|---|---|---|
+| Mon | NLP | Missed: the run didn't fire in time, and no backdated commit was made | 0 |
+| Tue | DSA | Trie with frequency-ranked top-k autocomplete | 5 |
+| Wed | ML | K-means with k-means++ seeding on iris, plus local-optimum rates | 5 |
+| Thu | Papers | RMNP (arXiv:2603.20527): row normalization vs Muon's orthogonalization | 4 |
+| Fri | Tools | `clf_report`: per-class P/R/F1, averages, confusion matrix | 4 |
+| Sat | Quality | Unicode-aware normalization in the WER/CER tool | 9 |
+| Sun | Tools | Generated "By folder" README section, checked in CI | 2 |
+
+The suite went from 38 to 67 tests.
+
+**Pattern of the week:** each entry was checked against an independent reference. The trie
+was compared with brute-force sorting, the classification report with scikit-learn, RMNP's
+shortcut with the exact SVD polar factor, and k-means with 500 seeds instead of one. The
+most useful results were the caveats. k-means++ halves bad local optima but doesn't remove
+them. RMNP only holds when rows are close to uncorrelated. And the WER tool was miscounting
+curly quotes.
+
+**Built today:** `python -m tools.check_index --write` now generates a "By folder" section in
+the README from the index table (one line per file, in order of first appearance). The
+check fails CI if the section goes stale, so the README can't drift from the log.
+
+**Next week:** the Monday NLP slot is still open. A byte-pair-encoding tokenizer would feed
+later TF-IDF and text-classification entries.
+
 ## 2026-12-19 (Sat): Quality pass on the WER tool's normalization
 
 **Improved:** [`tools/wer_eval.py`](../tools/wer_eval.py) from Dec 11. Normalization used to
