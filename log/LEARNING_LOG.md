@@ -2,6 +2,25 @@
 
 One entry per day, newest first.
 
+## 2026-12-21 (Mon): NLP, BPE tokenizer from scratch
+
+**Built:** [`nlp/bpe.py`](../nlp/bpe.py), a byte-pair-encoding subword tokenizer in pure
+Python, following Sennrich et al. (ACL 2016). It splits words into characters plus an
+end-of-word marker `</w>`, repeatedly merges the most frequent adjacent pair, and encodes new
+text by replaying the merges in the order they were learned. Tests use the paper's toy corpus
+(low, lower, newest, widest). They check exact decode round-trips, character fallback for
+unseen words, that more merges never produce more tokens, and early stopping once no pair
+repeats.
+
+**Key idea:** frequent words collapse into one token while rare words break into reusable
+pieces, so the vocabulary stays small and nothing is ever out of vocabulary.
+
+**Learned:** in the paper's corpus, `e s`, `s t` and `t </w>` are tied at 9 occurrences, so
+the "first merge" depends on how ties are broken. My first test assumed the paper's order
+and failed. Any tie order still ends up with the same `est</w>` token after three merges,
+so the test now checks that outcome. Ties are also why I break them explicitly: without
+that, training could depend on dictionary order.
+
 ## 2026-12-20 (Sun): Weekly summary, week 2
 
 **This week (Dec 14 to 20):**

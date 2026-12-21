@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-21 | Byte-pair encoding (BPE) tokenizer from scratch: train, encode, decode | nlp | [bpe.py](nlp/bpe.py) |
 | 2026-12-20 | Weekly summary + generated "By folder" README section, checked in CI | tools | [check_index.py](tools/check_index.py) |
 | 2026-12-19 | Quality pass: Unicode-aware text normalization for the WER/CER tool | tools | [wer_eval.py](tools/wer_eval.py) |
 | 2026-12-18 | Classification report CLI: per-class P/R/F1, macro/weighted/micro, confusion matrix | tools | [clf_report.py](tools/clf_report.py) |
@@ -43,6 +44,9 @@ Sun weekly summary.
 ## By folder
 
 <!-- by-folder:start -->
+**nlp/**
+- [bpe.py](nlp/bpe.py): Byte-pair encoding (BPE) tokenizer from scratch: train, encode, decode
+
 **ml/**
 - [softmax_regression.py](ml/softmax_regression.py): Softmax regression from scratch on sklearn digits, with loss curve
 - [kmeans.py](ml/kmeans.py): K-means with k-means++ seeding on iris, elbow plot and local-optimum rates
