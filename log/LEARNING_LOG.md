@@ -2,6 +2,24 @@
 
 One entry per day, newest first.
 
+## 2026-12-22 (Tue): DSA, union-find and Kruskal's MST
+
+**Built:** [`dsa/union_find.py`](../dsa/union_find.py), a disjoint-set structure with path
+halving and union by size (O(α(n)) amortised per operation), plus Kruskal's algorithm on top
+of it for a minimum spanning forest in O(E log E). Tests compare component membership and
+MST weight with SciPy's `connected_components` and `minimum_spanning_tree` on 100 random
+graphs, check that a forest has V − C edges, and check that trees stay shallow. I also
+pinned SciPy in `requirements.txt`, since the tests now import it directly.
+
+**Key idea:** Kruskal only ever asks one question, "would this edge join two different
+groups?", and union-find answers it in near-constant time. That turns a graph problem into a
+sort plus a scan.
+
+**Learned:** the SciPy cross-check needed care. Building a sparse matrix from an edge list
+*sums* duplicate (u, v) entries, so a random graph with two parallel edges looked heavier to
+SciPy than to Kruskal. The test now keeps only the lightest edge per pair before building
+the matrix, which is the graph Kruskal effectively uses.
+
 ## 2026-12-21 (Mon): NLP, BPE tokenizer from scratch
 
 **Built:** [`nlp/bpe.py`](../nlp/bpe.py), a byte-pair-encoding subword tokenizer in pure

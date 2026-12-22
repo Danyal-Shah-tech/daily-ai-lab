@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-22 | Union-find (path halving, union by size) and Kruskal's minimum spanning forest | dsa | [union_find.py](dsa/union_find.py) |
 | 2026-12-21 | Byte-pair encoding (BPE) tokenizer from scratch: train, encode, decode | nlp | [bpe.py](nlp/bpe.py) |
 | 2026-12-20 | Weekly summary + generated "By folder" README section, checked in CI | tools | [check_index.py](tools/check_index.py) |
 | 2026-12-19 | Quality pass: Unicode-aware text normalization for the WER/CER tool | tools | [wer_eval.py](tools/wer_eval.py) |
@@ -54,6 +55,7 @@ Sun weekly summary.
 **dsa/**
 - [edit_distance.py](dsa/edit_distance.py): Levenshtein edit distance, alignment backtrace and word error rate
 - [trie_autocomplete.py](dsa/trie_autocomplete.py): Trie with frequency-ranked top-k autocomplete (heap)
+- [union_find.py](dsa/union_find.py): Union-find (path halving, union by size) and Kruskal's minimum spanning forest
 
 **papers/**
 - [exclusive_self_attention.md](papers/exclusive_self_attention.md): Paper note: Exclusive Self Attention (XSA), with a NumPy reproduction
