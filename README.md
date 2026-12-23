@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-23 | PCA from scratch via SVD on digits, explained-variance curve | ml | [pca.py](ml/pca.py) |
 | 2026-12-22 | Union-find (path halving, union by size) and Kruskal's minimum spanning forest | dsa | [union_find.py](dsa/union_find.py) |
 | 2026-12-21 | Byte-pair encoding (BPE) tokenizer from scratch: train, encode, decode | nlp | [bpe.py](nlp/bpe.py) |
 | 2026-12-20 | Weekly summary + generated "By folder" README section, checked in CI | tools | [check_index.py](tools/check_index.py) |
@@ -51,6 +52,7 @@ Sun weekly summary.
 **ml/**
 - [softmax_regression.py](ml/softmax_regression.py): Softmax regression from scratch on sklearn digits, with loss curve
 - [kmeans.py](ml/kmeans.py): K-means with k-means++ seeding on iris, elbow plot and local-optimum rates
+- [pca.py](ml/pca.py): PCA from scratch via SVD on digits, explained-variance curve
 
 **dsa/**
 - [edit_distance.py](dsa/edit_distance.py): Levenshtein edit distance, alignment backtrace and word error rate

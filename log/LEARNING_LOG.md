@@ -2,6 +2,26 @@
 
 One entry per day, newest first.
 
+## 2026-12-23 (Wed): ML, PCA from scratch
+
+**Built:** [`ml/pca.py`](../ml/pca.py), principal component analysis via the thin SVD of
+the centred data. It has `fit`, `transform` and `inverse_transform`, explained-variance
+ratios, and a deterministic sign convention (each component's largest loading is positive).
+On the scikit-learn digits dataset (UCI ML hand-written digits, 64 pixel features), 21
+components keep 90% of the variance, 29 keep 95% and 41 keep 99%. The curve is saved to
+[`ml/pca_variance.png`](../ml/pca_variance.png). Tests match scikit-learn's variances and
+components up to sign, check orthonormality, lossless reconstruction at full rank, and
+reproducible signs under row reordering.
+
+**Key idea:** the SVD of the data gives the principal directions directly. Eigendecomposing
+the covariance matrix would square the condition number and lose precision on small
+components.
+
+**Learned:** my first test expected 3 components to be needed for 99% variance on synthetic
+data with three latent axes. But variance scales with the *square* of the axis scale, so
+axes scaled 5 : 2 : 0.5 carry variance 25 : 4 : 0.25, and two components already explain
+99.6%. The code was right and my intuition was linear when it should have been quadratic.
+
 ## 2026-12-22 (Tue): DSA, union-find and Kruskal's MST
 
 **Built:** [`dsa/union_find.py`](../dsa/union_find.py), a disjoint-set structure with path
@@ -15,10 +35,11 @@ pinned SciPy in `requirements.txt`, since the tests now import it directly.
 groups?", and union-find answers it in near-constant time. That turns a graph problem into a
 sort plus a scan.
 
-**Learned:** the SciPy cross-check needed care. Building a sparse matrix from an edge list
-*sums* duplicate (u, v) entries, so a random graph with two parallel edges looked heavier to
-SciPy than to Kruskal. The test now keeps only the lightest edge per pair before building
-the matrix, which is the graph Kruskal effectively uses.
+**Learned:** the SciPy cross-check needs care. Building a sparse matrix from an edge list
+*sums* duplicate (u, v) entries, so a random graph with two parallel edges would look heavier
+to SciPy than to Kruskal. I wrote the test to keep only the lightest edge per pair from the
+start, which is the graph Kruskal effectively uses. (Corrected on Dec 23: an earlier wording
+said this mismatch had happened during testing. It hadn't.)
 
 ## 2026-12-21 (Mon): NLP, BPE tokenizer from scratch
 
