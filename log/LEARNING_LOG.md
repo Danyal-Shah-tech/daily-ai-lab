@@ -2,6 +2,25 @@
 
 One entry per day, newest first.
 
+## 2026-12-24 (Thu): Paper note, LiteToken
+
+**Built:** a note on Sun, Yang, Lin and Zhang, *LiteToken: Removing Intermediate Merge
+Residues From BPE Tokenizers* (arXiv:2602.04706, 2026) in
+[`papers/litetoken.md`](../papers/litetoken.md), plus
+[`papers/litetoken.py`](../papers/litetoken.py). The code adds the paper's FI ratio and
+neighbour-entropy residue detector and a LiteToken wrapper (split residues, re-merge with
+the remaining merges) on top of Monday's [`nlp/bpe.py`](../nlp/bpe.py).
+
+**Key idea:** BPE keeps every intermediate token it creates, even ones that are almost always
+merged further. Comparing how often a token is emitted with how often it existed during
+training identifies these residues. They can be dropped at tokenization time without
+touching the model.
+
+**Learned:** the toy corpus I used for Monday's tests is a textbook case. Half of its 10
+learned tokens are never emitted. On the training text, removing them costs nothing; on an
+unseen word like `west` it costs one extra token. That's the trade-off behind the paper's
+roughly 3% longer sequences.
+
 ## 2026-12-23 (Wed): ML, PCA from scratch
 
 **Built:** [`ml/pca.py`](../ml/pca.py), principal component analysis via the thin SVD of

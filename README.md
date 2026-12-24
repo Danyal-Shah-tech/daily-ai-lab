@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-24 | Paper note: LiteToken (BPE merge residues), reproduced on this repo's BPE | papers | [litetoken.md](papers/litetoken.md) |
 | 2026-12-23 | PCA from scratch via SVD on digits, explained-variance curve | ml | [pca.py](ml/pca.py) |
 | 2026-12-22 | Union-find (path halving, union by size) and Kruskal's minimum spanning forest | dsa | [union_find.py](dsa/union_find.py) |
 | 2026-12-21 | Byte-pair encoding (BPE) tokenizer from scratch: train, encode, decode | nlp | [bpe.py](nlp/bpe.py) |
@@ -62,6 +63,7 @@ Sun weekly summary.
 **papers/**
 - [exclusive_self_attention.md](papers/exclusive_self_attention.md): Paper note: Exclusive Self Attention (XSA), with a NumPy reproduction
 - [rmnp.md](papers/rmnp.md): Paper note: RMNP (row normalization vs Muon orthogonalization), NumPy check
+- [litetoken.md](papers/litetoken.md): Paper note: LiteToken (BPE merge residues), reproduced on this repo's BPE
 
 **tools/**
 - [wer_eval.py](tools/wer_eval.py): WER/CER evaluation CLI (corpus-weighted, JSON output)
