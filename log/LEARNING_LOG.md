@@ -2,6 +2,26 @@
 
 One entry per day, newest first.
 
+## 2026-12-25 (Fri): Tooling, near-duplicate finder
+
+**Built:** [`tools/near_dupes.py`](../tools/near_dupes.py), a command-line tool that finds
+near-duplicate lines in a text dataset and can write a cleaned copy. Run it with
+`python -m tools.near_dupes data.txt [--threshold 0.8] [--out clean.txt] [--json]`. It
+compares character 4-shingles with MinHash signatures (Broder, 1997) and LSH banding, then
+confirms each candidate with the exact Jaccard similarity. Tests compare it with a
+brute-force version on synthetic corpora at three thresholds.
+
+**Key idea:** two sets agree on a MinHash value with probability equal to their Jaccard
+similarity. Grouping the values into bands turns that into a steep S-curve, so similar lines
+almost always share a band and most dissimilar ones are never compared.
+
+**Learned:** LSH errors only go one way. Checking the exact similarity rules out false
+positives, but a pair that never shares a band is missed without any sign of it. With 32
+bands of 4 rows that's negligible at a similarity of 0.8, but 44% of pairs are missed at 0.4,
+so the tool now warns when the threshold is too low for the banding. On a synthetic
+4,000-line corpus it dropped the same 968 lines as brute force, about 6 times faster (3.8 s
+against 21.8 s).
+
 ## 2026-12-24 (Thu): Paper note, LiteToken
 
 **Built:** a note on Sun, Yang, Lin and Zhang, *LiteToken: Removing Intermediate Merge

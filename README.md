@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-25 | Near-duplicate line finder for text datasets (MinHash + LSH) | tools | [near_dupes.py](tools/near_dupes.py) |
 | 2026-12-24 | Paper note: LiteToken (BPE merge residues), reproduced on this repo's BPE | papers | [litetoken.md](papers/litetoken.md) |
 | 2026-12-23 | PCA from scratch via SVD on digits, explained-variance curve | ml | [pca.py](ml/pca.py) |
 | 2026-12-22 | Union-find (path halving, union by size) and Kruskal's minimum spanning forest | dsa | [union_find.py](dsa/union_find.py) |
@@ -69,6 +70,7 @@ Sun weekly summary.
 - [wer_eval.py](tools/wer_eval.py): WER/CER evaluation CLI (corpus-weighted, JSON output)
 - [check_index.py](tools/check_index.py): Weekly summary + README index checker (runs in CI)
 - [clf_report.py](tools/clf_report.py): Classification report CLI: per-class P/R/F1, macro/weighted/micro, confusion matrix
+- [near_dupes.py](tools/near_dupes.py): Near-duplicate line finder for text datasets (MinHash + LSH)
 
 <!-- by-folder:end -->
 
