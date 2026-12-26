@@ -2,6 +2,28 @@
 
 One entry per day, newest first.
 
+## 2026-12-26 (Sat): Quality pass, k-means precision bug
+
+**Fixed:** [`ml/kmeans.py`](../ml/kmeans.py) from Dec 16 gave wrong clusters, with no warning,
+when the data were far from zero. Shifting a dataset can't change its clusters, but with iris
+shifted by 1e8 all 20 test runs put points in different clusters, and one run's inertia read
+928 instead of 142.8. Columns such as Unix timestamps (about 1.8e9) are that large. The
+distance function now centres the data first, the inertia is computed directly, and NaN,
+infinite or non-2-D input is rejected. The 10 new test cases check that shifts up to 1.8e9
+change nothing and that results match scikit-learn from the same starting centroids. Eight of
+them fail on the old code.
+
+**Key idea:** `|x|² - 2x·c + |c|²` is fast because it's a matrix product, but far from the origin
+it subtracts huge, nearly equal numbers and the small true distance is lost to rounding.
+Centring fixes that and keeps the speed: at 20,000 x 64 with 32 clusters it takes about 17 ms,
+against 109 ms for a direct loop.
+
+**Learned:** the Dec 16 tests all used data near zero, so none of them could see this. Testing
+a property that must hold, such as "shifting changes nothing", found it at once. The fix also
+moved one iris figure slightly: random seeding now ends in a worse optimum in 92 of 500 runs
+(18.4%) instead of 93. Iris is measured to 0.1 cm, so some points are exactly as far from two
+centroids, and rounding decides which one they join.
+
 ## 2026-12-25 (Fri): Tooling, near-duplicate finder
 
 **Built:** [`tools/near_dupes.py`](../tools/near_dupes.py), a command-line tool that finds

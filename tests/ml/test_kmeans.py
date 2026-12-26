@@ -1,5 +1,7 @@
 import numpy as np
 import pytest
+from sklearn.cluster import KMeans
+from sklearn.datasets import load_iris
 
 from ml.kmeans import kmeans, kmeanspp_init, sq_dists
 
@@ -47,3 +49,43 @@ def test_bad_arguments() -> None:
         kmeans(X, 0)
     with pytest.raises(ValueError):
         kmeans(X, 2, init="nope")
+
+
+@pytest.mark.parametrize("offset", [0.0, 1e6, 1e8, 1.8e9])  # 1.8e9: size of a Unix timestamp
+def test_shifting_the_data_does_not_change_the_clustering(offset: float) -> None:
+    X = load_iris().data
+    for seed in range(5):
+        C, labels, inertia = kmeans(X, 3, seed=seed)
+        C_far, labels_far, inertia_far = kmeans(X + offset, 3, seed=seed)
+        assert np.array_equal(labels_far, labels)
+        assert inertia_far == pytest.approx(inertia, rel=1e-5)
+        assert np.allclose(C_far - offset, C, atol=1e-5)
+
+
+@pytest.mark.parametrize("offset", [0.0, 1e8])
+def test_matches_sklearn_from_the_same_starting_centroids(offset: float) -> None:
+    X = load_iris().data + offset
+    for seed in range(5):
+        start = kmeanspp_init(X, 3, np.random.default_rng(seed))
+        ref = KMeans(3, init=start, n_init=1, tol=0, algorithm="lloyd").fit(X)
+        _, labels, inertia = kmeans(X, 3, seed=seed)  # draws the same start from this seed
+        assert np.array_equal(labels, ref.labels_)
+        assert inertia == pytest.approx(ref.inertia_, rel=1e-5)
+
+
+def test_sq_dists_is_accurate_far_from_the_origin() -> None:
+    X = np.array([[1e8], [1e8 + 1], [1e8 + 10], [1e8 + 11]])
+    assert np.allclose(sq_dists(X, X[:1])[:, 0], [0, 1, 100, 121])
+
+
+@pytest.mark.parametrize(
+    ("X", "message"),
+    [
+        (np.array([[1.0, np.nan], [2.0, 3.0]]), "NaN"),
+        (np.array([[1.0, np.inf], [2.0, 3.0]]), "infinity"),
+        (np.arange(4.0), "2-D"),
+    ],
+)
+def test_rejects_unusable_input(X: np.ndarray, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        kmeans(X, 1)

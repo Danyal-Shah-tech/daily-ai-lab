@@ -29,7 +29,15 @@ Array = NDArray[np.float64]
 
 
 def sq_dists(X: Array, C: Array) -> Array:
-    """Squared Euclidean distances, shape (n, k), without forming (n, k, d)."""
+    """Squared Euclidean distances, shape (n, k), without forming (n, k, d).
+
+    Uses ``|x|^2 - 2 x.c + |c|^2``, which is fast but subtracts large, nearly equal
+    numbers when the data lie far from the origin. Distances do not change when
+    everything is shifted, so both inputs are centred first. The rounding error then
+    scales with the spread of the data instead of its distance from zero.
+    """
+    mu = X.mean(axis=0)
+    X, C = X - mu, C - mu
     d = (X**2).sum(1)[:, None] - 2 * X @ C.T + (C**2).sum(1)[None, :]
     return np.maximum(d, 0.0)
 
@@ -50,6 +58,10 @@ def kmeans(
 ) -> tuple[Array, NDArray[np.int_], float]:
     """Cluster ``X`` into ``k`` groups. Returns ``(centroids, labels, inertia)``."""
     X = np.asarray(X, dtype=np.float64)
+    if X.ndim != 2:
+        raise ValueError(f"X must be 2-D (n_samples, n_features), got shape {X.shape}")
+    if not np.isfinite(X).all():
+        raise ValueError("X contains NaN or infinity")
     if not 1 <= k <= len(X):
         raise ValueError(f"k must be between 1 and {len(X)}, got {k}")
     rng = np.random.default_rng(seed)
@@ -69,7 +81,7 @@ def kmeans(
             members = X[labels == j]
             if len(members):  # an empty cluster keeps its previous centroid
                 C[j] = members.mean(axis=0)
-    inertia = float(sq_dists(X, C)[np.arange(len(X)), labels].sum())
+    inertia = float(((X - C[labels]) ** 2).sum())  # direct formula: exact, and only O(n * d)
     return C, labels, inertia
 
 

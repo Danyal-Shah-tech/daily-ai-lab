@@ -27,6 +27,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-26 | Quality pass: fix k-means precision for data far from the origin | ml | [kmeans.py](ml/kmeans.py) |
 | 2026-12-25 | Near-duplicate line finder for text datasets (MinHash + LSH) | tools | [near_dupes.py](tools/near_dupes.py) |
 | 2026-12-24 | Paper note: LiteToken (BPE merge residues), reproduced on this repo's BPE | papers | [litetoken.md](papers/litetoken.md) |
 | 2026-12-23 | PCA from scratch via SVD on digits, explained-variance curve | ml | [pca.py](ml/pca.py) |
