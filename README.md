@@ -8,6 +8,22 @@ One small, tested piece of work a day in NLP, machine learning, algorithms and t
 Each entry is written from scratch, type-hinted, documented, and checked by `ruff` and
 `pytest` in CI.
 
+## Highlights
+
+Four good places to start:
+
+- **[BPE tokenizer](nlp/bpe.py)**, written from scratch, then used to
+  [reproduce a 2026 paper](papers/litetoken.md) on tokens that a vocabulary keeps but almost
+  never uses.
+- **[Near-duplicate finder](tools/near_dupes.py)** for cleaning text datasets with MinHash and
+  LSH. On a synthetic 4,000-line corpus it removes the same 968 lines as comparing every pair,
+  about 6 times faster.
+- **[K-means](ml/kmeans.py)** with k-means++ seeding. Over 500 runs on iris, k-means++ ends in a
+  worse local optimum 8.4% of the time, against 18.4% for random seeding. Results match
+  scikit-learn from the same starting centroids.
+- **[Paper note on RMNP](papers/rmnp.md)**, a cheaper alternative to Muon's orthogonalization,
+  with a NumPy test of when its shortcut holds and when it breaks down.
+
 ## Layout
 
 | Folder | What goes there |
@@ -27,6 +43,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-27 | Weekly summary + README highlights + broken-link check for all Markdown files | tools | [check_index.py](tools/check_index.py) |
 | 2026-12-26 | Quality pass: fix k-means precision for data far from the origin | ml | [kmeans.py](ml/kmeans.py) |
 | 2026-12-25 | Near-duplicate line finder for text datasets (MinHash + LSH) | tools | [near_dupes.py](tools/near_dupes.py) |
 | 2026-12-24 | Paper note: LiteToken (BPE merge residues), reproduced on this repo's BPE | papers | [litetoken.md](papers/litetoken.md) |

@@ -2,6 +2,39 @@
 
 One entry per day, newest first.
 
+## 2026-12-27 (Sun): Weekly summary, week 3
+
+**This week (Dec 21 to 27):**
+
+| Day | Area | Entry | Tests added |
+|---|---|---|---|
+| Mon | NLP | Byte-pair encoding tokenizer from scratch | 6 |
+| Tue | DSA | Union-find and Kruskal's minimum spanning forest | 5 |
+| Wed | ML | PCA via SVD on digits: 21 of 64 components keep 90% of the variance | 4 |
+| Thu | Papers | LiteToken (arXiv:2602.04706), reproduced on Monday's tokenizer | 4 |
+| Fri | Tools | `near_dupes`: near-duplicate finder with MinHash and LSH | 9 |
+| Sat | Quality | K-means precision fix for data far from the origin | 10 |
+| Sun | Tools | README highlights and a broken-link check for all Markdown files | 2 |
+
+This was the first week with an entry every day. The suite went from 67 to 107 tests.
+
+**Threads that connect:** entries are starting to build on each other. Thursday's paper
+reproduction runs on Monday's tokenizer, and Friday's tool reuses the text normalization from
+the WER scorer.
+
+**Most useful lesson:** passing tests only cover the inputs they use. The k-means code had
+passed all its tests since Dec 16, yet it gave wrong clusters for large values, because every
+test used data near zero. A test of something that must always hold ("shifting the data
+changes nothing") found the bug at once.
+
+**Built today:** [`tools/check_index.py`](../tools/check_index.py) now checks every relative link
+in the README, this log and the paper notes, and CI fails if one breaks. The README also has a
+short Highlights section, because the index has grown too long to show where to start.
+
+**Next week:** TF-IDF from scratch on Monday, using the BPE tokenizer. Two known problems are
+waiting for Saturday: `clf_report` crashes on an incomplete CSV row, and `pca` returns NaN when
+all rows are identical.
+
 ## 2026-12-26 (Sat): Quality pass, k-means precision bug
 
 **Fixed:** [`ml/kmeans.py`](../ml/kmeans.py) from Dec 16 gave wrong clusters, with no warning,

@@ -9,7 +9,9 @@ Checks:
 
 1. Every dated entry in ``log/LEARNING_LOG.md`` (``## YYYY-MM-DD (Day): ...``)
    has a row in the README "Index" table, and vice versa.
-2. Every relative link in the index points to an existing file.
+2. Every relative link in every Markdown file of the repository (README, learning
+   log, paper notes) points to an existing file or folder. Code blocks and inline
+   code are ignored, and web links are not fetched.
 3. The folder column matches the first path segment of the link.
 4. The generated "By folder" section (between ``<!-- by-folder:start -->`` and
    ``<!-- by-folder:end -->``) matches the index. Regenerate it with ``--write``.
@@ -29,6 +31,9 @@ ROW = re.compile(
     r"^\|\s*(\d{4}-\d{2}-\d{2})\s*\|(.+?)\|\s*([\w-]+)\s*\|\s*\[[^\]]*\]\(([^)]+)\)\s*\|$"
 )
 LOG_HEADING = re.compile(r"^## (\d{4}-\d{2}-\d{2}) \(\w+\): (.+)$")
+LINK = re.compile(r"\]\(([^)\s]+)\)")  # the target of [text](target), also when nested in a badge
+INLINE_CODE = re.compile(r"`[^`]*`")
+SKIP_DIRS = {"venv", "env", "node_modules"}
 
 
 @dataclass(frozen=True)
@@ -86,6 +91,28 @@ def current_by_folder(readme: str) -> str | None:
     return readme[readme.index(START) : readme.index(END) + len(END)]
 
 
+def broken_links(root: Path) -> list[str]:
+    """Relative links in the repository's Markdown files whose target is missing."""
+    problems = []
+    for md in sorted(root.rglob("*.md")):
+        parts = md.relative_to(root).parts
+        if any(part.startswith(".") or part in SKIP_DIRS for part in parts):
+            continue
+        in_code_block = False
+        for number, line in enumerate(md.read_text(encoding="utf-8").splitlines(), start=1):
+            if line.lstrip().startswith("```"):
+                in_code_block = not in_code_block
+            if in_code_block:
+                continue
+            for target in LINK.findall(INLINE_CODE.sub("", line)):
+                path = target.split("#", 1)[0]
+                if not path or "://" in path or path.startswith("mailto:"):
+                    continue
+                if not (md.parent / path).exists():
+                    problems.append(f"{'/'.join(parts)}:{number}: broken link {target}")
+    return problems
+
+
 def find_problems(root: Path) -> list[str]:
     """List every inconsistency between README, log and files under ``root``."""
     rows = parse_index((root / "README.md").read_text(encoding="utf-8"))
@@ -96,14 +123,12 @@ def find_problems(root: Path) -> list[str]:
     for r in rows:
         if r.link.startswith(("http://", "https://")):
             continue
-        if not (root / r.link).is_file():
-            problems.append(f"{r.date}: link target {r.link} does not exist")
         if r.link.split("/", 1)[0] != r.folder:
             problems.append(f"{r.date}: folder '{r.folder}' does not match link {r.link}")
     readme = (root / "README.md").read_text(encoding="utf-8")
     if current_by_folder(readme) != render_by_folder(rows):
         problems.append("'By folder' section is missing or stale; run with --write")
-    return problems
+    return problems + broken_links(root)
 
 
 def write_by_folder(root: Path) -> None:
@@ -129,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     for p in problems:
         print(p, file=sys.stderr)
     if not problems:
-        print("README index is consistent with the learning log.")
+        print("README index matches the learning log, and all relative links work.")
     return 1 if problems else 0
 
 
