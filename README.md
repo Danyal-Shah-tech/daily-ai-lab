@@ -43,6 +43,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-28 | TF-IDF and cosine search from scratch; words, BPE pieces and letter triples compared on typos | nlp | [tfidf.py](nlp/tfidf.py) |
 | 2026-12-27 | Weekly summary + README highlights + broken-link check for all Markdown files | tools | [check_index.py](tools/check_index.py) |
 | 2026-12-26 | Quality pass: fix k-means precision for data far from the origin | ml | [kmeans.py](ml/kmeans.py) |
 | 2026-12-25 | Near-duplicate line finder for text datasets (MinHash + LSH) | tools | [near_dupes.py](tools/near_dupes.py) |
@@ -68,6 +69,7 @@ Sun weekly summary.
 <!-- by-folder:start -->
 **nlp/**
 - [bpe.py](nlp/bpe.py): Byte-pair encoding (BPE) tokenizer from scratch: train, encode, decode
+- [tfidf.py](nlp/tfidf.py): TF-IDF and cosine search from scratch; words, BPE pieces and letter triples compared on typos
 
 **ml/**
 - [softmax_regression.py](ml/softmax_regression.py): Softmax regression from scratch on sklearn digits, with loss curve

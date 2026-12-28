@@ -2,6 +2,28 @@
 
 One entry per day, newest first.
 
+## 2026-12-28 (Mon): TF-IDF search, and which pieces of a word survive a typo
+
+**Built:** [`nlp/tfidf.py`](../nlp/tfidf.py), TF-IDF vectors and cosine search from scratch. The
+vectors are sparse and an inverted index means a query only touches documents that share a
+term with it. The numbers match scikit-learn's `TfidfVectorizer`, and a test checks that.
+
+**Key idea:** the tokenizer decides what counts as a match, so it is a parameter. I expected
+last week's BPE pieces to help with misspelled queries, and measured it on 45 paragraphs from
+the scikit-learn dataset descriptions: take six words from a paragraph, add typos, and see if
+the search still finds the paragraph (20 rounds).
+
+| Words with a typo | Words | BPE pieces | Letter triples |
+|---:|---:|---:|---:|
+| none | 97.8% | 97.8% | 100.0% |
+| half | 93.0% | 85.9% | 95.7% |
+| all | 67.7% | 62.1% | 92.3% |
+
+**Learned:** BPE made it worse. Merges are replayed from single letters, so one swapped pair
+breaks most of them and the word falls apart into letters that match every document.
+Overlapping triples keep all the parts the typo did not touch. My explanation was already in
+the docstring before I ran the numbers, and it was wrong.
+
 ## 2026-12-27 (Sun): Weekly summary, week 3
 
 **This week (Dec 21 to 27):**
