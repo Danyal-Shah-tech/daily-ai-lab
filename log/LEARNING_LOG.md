@@ -2,6 +2,33 @@
 
 One entry per day, newest first.
 
+## 2026-12-29 (Tue): DSA, finding many words at once with Aho-Corasick
+
+**Built:** [`dsa/aho_corasick.py`](../dsa/aho_corasick.py), a matcher that finds every occurrence
+of a whole list of words in one pass over a text. It is the trie from Dec 15 with two extra
+links per node: a fail link, which says where to carry on when the next letter doesn't fit,
+and an exit link, which leads to the next shorter word that ends at the same place. The tests
+compare it with checking every word at every position, on 600 random cases.
+
+**Key idea:** never move back in the text. After a failed match, the letters just read are
+already known, so the longest part of them that could still start a word is worked out in
+advance. That makes the search time depend on the text and the number of matches, and not on
+how many words are in the list.
+
+I timed it on the scikit-learn dataset descriptions (43,000 characters), with a word list made
+from their vocabulary plus made-up variants of it. Times are in milliseconds.
+
+| Words in the list | Aho-Corasick, build + search | `str.find` for each word | One regex, `a\|b\|c` |
+|---:|---:|---:|---:|
+| 10 | 4.5 | 0.3 | 0.6 |
+| 100 | 5.8 | 2.6 | 8.8 |
+| 1,000 | 6.7 | 20 | 114 |
+| 10,000 | 29 | 256 | 654 |
+
+**Learned:** the better algorithm loses on short lists. `str.find` runs in C and this runs in
+Python, so below about 250 words the simple loop is faster. The regex has a second problem: it
+skips overlaps, so with 10,000 words it reported 2,367 matches out of 3,382.
+
 ## 2026-12-28 (Mon): TF-IDF search, and which pieces of a word survive a typo
 
 **Built:** [`nlp/tfidf.py`](../nlp/tfidf.py), TF-IDF vectors and cosine search from scratch. The

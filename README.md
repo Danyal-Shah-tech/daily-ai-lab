@@ -43,6 +43,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-29 | Aho-Corasick: find thousands of words in one pass over a text, timed against simpler ways | dsa | [aho_corasick.py](dsa/aho_corasick.py) |
 | 2026-12-28 | TF-IDF and cosine search from scratch; words, BPE pieces and letter triples compared on typos | nlp | [tfidf.py](nlp/tfidf.py) |
 | 2026-12-27 | Weekly summary + README highlights + broken-link check for all Markdown files | tools | [check_index.py](tools/check_index.py) |
 | 2026-12-26 | Quality pass: fix k-means precision for data far from the origin | ml | [kmeans.py](ml/kmeans.py) |
@@ -80,6 +81,7 @@ Sun weekly summary.
 - [edit_distance.py](dsa/edit_distance.py): Levenshtein edit distance, alignment backtrace and word error rate
 - [trie_autocomplete.py](dsa/trie_autocomplete.py): Trie with frequency-ranked top-k autocomplete (heap)
 - [union_find.py](dsa/union_find.py): Union-find (path halving, union by size) and Kruskal's minimum spanning forest
+- [aho_corasick.py](dsa/aho_corasick.py): Aho-Corasick: find thousands of words in one pass over a text, timed against simpler ways
 
 **papers/**
 - [exclusive_self_attention.md](papers/exclusive_self_attention.md): Paper note: Exclusive Self Attention (XSA), with a NumPy reproduction
