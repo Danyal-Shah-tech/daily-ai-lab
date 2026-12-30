@@ -43,6 +43,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-30 | Probability calibration: reliability diagrams, calibration error and temperature scaling on digits | ml | [calibration.py](ml/calibration.py) |
 | 2026-12-29 | Aho-Corasick: find thousands of words in one pass over a text, timed against simpler ways | dsa | [aho_corasick.py](dsa/aho_corasick.py) |
 | 2026-12-28 | TF-IDF and cosine search from scratch; words, BPE pieces and letter triples compared on typos | nlp | [tfidf.py](nlp/tfidf.py) |
 | 2026-12-27 | Weekly summary + README highlights + broken-link check for all Markdown files | tools | [check_index.py](tools/check_index.py) |
@@ -76,6 +77,7 @@ Sun weekly summary.
 - [softmax_regression.py](ml/softmax_regression.py): Softmax regression from scratch on sklearn digits, with loss curve
 - [kmeans.py](ml/kmeans.py): K-means with k-means++ seeding on iris, elbow plot and local-optimum rates
 - [pca.py](ml/pca.py): PCA from scratch via SVD on digits, explained-variance curve
+- [calibration.py](ml/calibration.py): Probability calibration: reliability diagrams, calibration error and temperature scaling on digits
 
 **dsa/**
 - [edit_distance.py](dsa/edit_distance.py): Levenshtein edit distance, alignment backtrace and word error rate

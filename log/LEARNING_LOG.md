@@ -2,6 +2,37 @@
 
 One entry per day, newest first.
 
+## 2026-12-30 (Wed): ML, does 90% sure mean right 90% of the time?
+
+**Built:** [`ml/calibration.py`](../ml/calibration.py), which checks whether a classifier's
+confidence can be trusted, and corrects it. It sorts predictions into confidence bins, measures
+the expected calibration error (ECE, the average gap between confidence and accuracy), and fits
+temperature scaling (Guo et al., 2017). The tests compare the fitted temperature with SciPy's
+optimiser and the probabilities with scikit-learn's own version.
+
+**Key idea:** divide all logits by one number, T, fitted on data the model has not seen. The
+order of the classes stays the same, so accuracy can't change, only how sure the model sounds.
+
+I tried it on the scikit-learn digits dataset (UCI hand-written digits), averaged over 20 random
+splits. The reliability diagrams are in
+[`ml/calibration_reliability.png`](../ml/calibration_reliability.png).
+
+| | Accuracy | T | ECE before | ECE after | ECE of a perfect model |
+|---|---:|---:|---:|---:|---:|
+| Softmax regression (Dec 9) | 94.8% | 0.47 | 0.125 | 0.020 | 0.018 |
+| Gaussian naive Bayes | 90.3% | 16.4 | 0.089 | **0.128** | 0.036 |
+
+The last column is above zero because small bins are noisy, so 0.020 is about as good as this
+much data can show.
+
+**Learned:** the standard fix made naive Bayes worse. T is chosen to lower the log-loss, and it
+did, from 4.79 to 0.62. But log-loss punishes a wrong answer by how sure it was, and a few naive
+Bayes mistakes are extremely sure. Leaving out the worst 1% of the calibration rows, 4 of 449,
+drops T from 16.4 to 9.4 and the ECE to 0.048. So four images were making the model doubt all the
+others. Leaving rows out only shows the cause, it isn't a fix. With more smoothing in naive Bayes
+(`var_smoothing` of 0.1 instead of 0.001) there are no such extreme mistakes, and temperature
+scaling works: 0.066 before, 0.029 after.
+
 ## 2026-12-29 (Tue): DSA, finding many words at once with Aho-Corasick
 
 **Built:** [`dsa/aho_corasick.py`](../dsa/aho_corasick.py), a matcher that finds every occurrence
