@@ -2,6 +2,26 @@
 
 One entry per day, newest first.
 
+## 2026-12-31 (Thu): Paper note, calibration without a calibration set
+
+**Built:** a note on Pourkamali-Anaraki and Ahmed, *Calibration Without a Calibration Set*
+(arXiv:2612.39656, 23 December 2026) in
+[`papers/loo_calibration.md`](../papers/loo_calibration.md), plus
+[`papers/loo_calibration.py`](../papers/loo_calibration.py). The code fits a ridge classifier,
+computes its leave-one-out scores from that single fit, and passes them to yesterday's
+[`ml/calibration.py`](../ml/calibration.py) to fit the temperature.
+
+**Key idea:** in ridge regression, the score a row would get from a model trained without it is
+an exact formula, `(s - h * y) / (1 - h)`, where `h` is the row's leverage. So every training row
+can also serve as unseen data. For 1,200 rows, one fit took 1.4 ms and refitting without each row
+took 1.8 s, with the same answer.
+
+**Learned:** fitting the temperature on the plain training scores looks fine until data is scarce.
+With 100 rows the model got every training row right in 20 of 30 splits. Then nothing tells the
+temperature to stop, it falls to its lower limit, and the few mistakes on new digits are made with
+total confidence: the average log-loss was 16.7, against 0.45 with leave-one-out scores. At 1,200
+rows the difference is gone.
+
 ## 2026-12-30 (Wed): ML, does 90% sure mean right 90% of the time?
 
 **Built:** [`ml/calibration.py`](../ml/calibration.py), which checks whether a classifier's

@@ -43,6 +43,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2026-12-31 | Paper note: calibrating a ridge classifier without a calibration set, reproduced on digits | papers | [loo_calibration.md](papers/loo_calibration.md) |
 | 2026-12-30 | Probability calibration: reliability diagrams, calibration error and temperature scaling on digits | ml | [calibration.py](ml/calibration.py) |
 | 2026-12-29 | Aho-Corasick: find thousands of words in one pass over a text, timed against simpler ways | dsa | [aho_corasick.py](dsa/aho_corasick.py) |
 | 2026-12-28 | TF-IDF and cosine search from scratch; words, BPE pieces and letter triples compared on typos | nlp | [tfidf.py](nlp/tfidf.py) |
@@ -89,6 +90,7 @@ Sun weekly summary.
 - [exclusive_self_attention.md](papers/exclusive_self_attention.md): Paper note: Exclusive Self Attention (XSA), with a NumPy reproduction
 - [rmnp.md](papers/rmnp.md): Paper note: RMNP (row normalization vs Muon orthogonalization), NumPy check
 - [litetoken.md](papers/litetoken.md): Paper note: LiteToken (BPE merge residues), reproduced on this repo's BPE
+- [loo_calibration.md](papers/loo_calibration.md): Paper note: calibrating a ridge classifier without a calibration set, reproduced on digits
 
 **tools/**
 - [wer_eval.py](tools/wer_eval.py): WER/CER evaluation CLI (corpus-weighted, JSON output)
