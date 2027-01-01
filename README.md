@@ -43,6 +43,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2027-01-01 | Compare two models on the same test set: McNemar's exact test and paired bootstrap intervals | tools | [compare_preds.py](tools/compare_preds.py) |
 | 2026-12-31 | Paper note: calibrating a ridge classifier without a calibration set, reproduced on digits | papers | [loo_calibration.md](papers/loo_calibration.md) |
 | 2026-12-30 | Probability calibration: reliability diagrams, calibration error and temperature scaling on digits | ml | [calibration.py](ml/calibration.py) |
 | 2026-12-29 | Aho-Corasick: find thousands of words in one pass over a text, timed against simpler ways | dsa | [aho_corasick.py](dsa/aho_corasick.py) |
@@ -97,6 +98,7 @@ Sun weekly summary.
 - [check_index.py](tools/check_index.py): Weekly summary + README index checker (runs in CI)
 - [clf_report.py](tools/clf_report.py): Classification report CLI: per-class P/R/F1, macro/weighted/micro, confusion matrix
 - [near_dupes.py](tools/near_dupes.py): Near-duplicate line finder for text datasets (MinHash + LSH)
+- [compare_preds.py](tools/compare_preds.py): Compare two models on the same test set: McNemar's exact test and paired bootstrap intervals
 
 <!-- by-folder:end -->
 

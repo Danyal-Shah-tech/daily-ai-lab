@@ -2,6 +2,37 @@
 
 One entry per day, newest first.
 
+## 2027-01-01 (Fri): Tooling, is the new model better or just lucky?
+
+**Built:** [`tools/compare_preds.py`](../tools/compare_preds.py), a command that compares two
+models' predictions on the same test rows. Run it with
+`python -m tools.compare_preds preds.csv --a old --b new [--true label] [--json]`. It prints
+accuracy and macro F1 for both models, a 95% interval for each difference, and the p-value of
+McNemar's exact test. A missing column or an empty cell is reported with its line. The tests check
+the p-value against SciPy and the scores against Dec 18's
+[`tools/clf_report.py`](../tools/clf_report.py).
+
+**Key idea:** rows that both models get right, or both get wrong, can't show which one is better.
+Only the rows where they differ count, and for two equally good models each of those is a coin
+flip.
+
+**Learned:** small test sets hide real differences. I trained this repo's softmax regression and
+yesterday's ridge classifier on 800 digits, 50 times with different splits. Softmax regression was
+about 1.4 points more accurate on average, but one test set rarely proves it:
+
+| Test images | Splits where the gap was significant | Splits where ridge looked better |
+|---:|---:|---:|
+| 100 | 4 of 50 | 8 of 50 |
+| 449 | 12 of 50 | 2 of 50 |
+| 900 | 25 of 50 | 2 of 50 |
+
+So "no significant difference" often only means that the test set is too small. The tool says that
+in words instead of calling the models equal.
+
+My first version took 87 seconds for 200,000 rows. Nearly all of it was `math.comb`, called from
+scratch for every term of the exact test. Each term follows from the one before it with one
+multiplication and one division, and now the same file takes 0.9 seconds.
+
 ## 2026-12-31 (Thu): Paper note, calibration without a calibration set
 
 **Built:** a note on Pourkamali-Anaraki and Ahmed, *Calibration Without a Calibration Set*
