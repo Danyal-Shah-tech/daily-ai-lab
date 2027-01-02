@@ -2,6 +2,34 @@
 
 One entry per day, newest first.
 
+## 2027-01-02 (Sat): Quality pass, wrong scores that looked right
+
+**Fixed:** I started with two known faults. [`tools/clf_report.py`](../tools/clf_report.py) crashed
+on a CSV row with a missing cell, and [`ml/pca.py`](../ml/pca.py) returned NaN for data that never
+change. Trying similar input turned up worse ones, where the answer was wrong without any sign of it:
+
+| Input | Before | Now |
+|---|---|---|
+| Two identical texts, one saved with a byte-order mark | 25% word error rate | 0% |
+| Correct predictions, one comment with an unquoted comma | 50% accuracy | error with the line number |
+| One empty prediction in ten, the other nine right | a third class named "", macro F1 of 0.63 | error with the line number |
+| PCA on a table where every value is 0.1 | one component explains 100% | 0%, nothing to explain |
+| Components needed for 100% of the variance, 8 columns | 9 in 65 of 200 random tables | 8 |
+
+[`tools/compare_preds.py`](../tools/compare_preds.py) from yesterday had the comma fault too, so
+both tools now share one strict CSV reader. [`tools/wer_eval.py`](../tools/wer_eval.py) and
+[`tools/near_dupes.py`](../tools/near_dupes.py) also ignore the byte-order mark. Of the 14 new test
+cases, 12 fail on the old code.
+
+**Key idea:** a crash is the friendly kind of bug, because someone notices it. An empty cell read as
+a class named "" gives a neat report with a believable number. So input that can't be scored has to
+stop the program and name the line.
+
+**Learned:** the 0.1 case is pure rounding. The mean of seven values of 0.1 isn't exactly 0.1, so
+centring leaves about 1e-17 in every cell, and PCA reports that as a real direction. With 1.0 the
+mean is exact and the same code gave NaN. A test with round numbers would have missed half of the
+problem.
+
 ## 2027-01-01 (Fri): Tooling, is the new model better or just lucky?
 
 **Built:** [`tools/compare_preds.py`](../tools/compare_preds.py), a command that compares two

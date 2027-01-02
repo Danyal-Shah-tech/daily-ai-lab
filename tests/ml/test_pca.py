@@ -47,3 +47,43 @@ def test_components_for_variance_and_validation() -> None:
         PCA(0).fit(data())
     with pytest.raises(ValueError):
         PCA(9).fit(data())
+
+
+@pytest.mark.parametrize("value", [0.0, 0.1, 1 / 3, 1e6 + 0.1])
+def test_constant_data_has_no_variance(value: float) -> None:
+    X = np.full((7, 3), value)
+    pca = PCA(2).fit(X)
+    assert pca.explained_variance_.tolist() == [0.0, 0.0]
+    assert pca.explained_variance_ratio_.tolist() == [0.0, 0.0]
+    assert np.allclose(pca.inverse_transform(pca.transform(X)), X)
+    with pytest.raises(ValueError, match="constant"):
+        components_for_variance(X, 0.9)
+
+
+def test_constant_column_changes_nothing() -> None:
+    X = data()
+    wider = np.column_stack([X, np.full(len(X), 1e9 + 0.1)])
+    assert np.allclose(
+        PCA(8).fit(wider).explained_variance_ratio_, PCA(8).fit(X).explained_variance_ratio_
+    )
+
+
+def test_all_of_the_variance_never_needs_more_components_than_exist() -> None:
+    for seed in range(50):
+        X = np.random.default_rng(seed).normal(size=(40, 8))
+        assert components_for_variance(X, 1.0) == 8
+    flat = np.outer(np.arange(40.0), np.ones(8))
+    assert components_for_variance(flat, 1.0) == 1  # every column is the same
+
+
+def test_bad_data_and_targets_are_rejected() -> None:
+    for bad, message in (
+        (np.ones(4), "2-D"),
+        (np.ones((1, 3)), "2 rows"),
+        (np.array([[1.0, np.nan], [2.0, 3.0]]), "NaN"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            PCA(1).fit(bad)
+    for target in (0.0, 1.5):
+        with pytest.raises(ValueError, match="target"):
+            components_for_variance(data(), target)

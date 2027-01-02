@@ -43,6 +43,7 @@ Sun weekly summary.
 
 | Date | Topic | Folder | Link |
 |---|---|---|---|
+| 2027-01-02 | Quality pass: messy files and constant data now give an error or the right answer, not a wrong score | tools | [clf_report.py](tools/clf_report.py) |
 | 2027-01-01 | Compare two models on the same test set: McNemar's exact test and paired bootstrap intervals | tools | [compare_preds.py](tools/compare_preds.py) |
 | 2026-12-31 | Paper note: calibrating a ridge classifier without a calibration set, reproduced on digits | papers | [loo_calibration.md](papers/loo_calibration.md) |
 | 2026-12-30 | Probability calibration: reliability diagrams, calibration error and temperature scaling on digits | ml | [calibration.py](ml/calibration.py) |

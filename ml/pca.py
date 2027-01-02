@@ -14,6 +14,10 @@ precision for small components.
 Signs of singular vectors are arbitrary; we flip each component so its
 largest-magnitude loading is positive, which makes results reproducible.
 
+Columns that never change have no variance, and are set to exactly zero after centring.
+Otherwise the rounding error of the mean would look like a tiny direction of variance. If
+all columns are constant, every variance and ratio is 0.
+
 Experiment (``python -m ml.pca``) uses the scikit-learn digits dataset (UCI ML
 hand-written digits) and saves the cumulative explained-variance curve to
 ``ml/pca_variance.png``.
@@ -41,18 +45,25 @@ class PCA:
 
     def fit(self, X: Array) -> PCA:
         X = np.asarray(X, dtype=np.float64)
+        if X.ndim != 2 or len(X) < 2:
+            raise ValueError(f"X must be 2-D with at least 2 rows, got shape {X.shape}")
+        if not np.isfinite(X).all():
+            raise ValueError("X contains NaN or infinity")
         n, d = X.shape
         if not 1 <= self.n_components <= min(n, d):
             raise ValueError(f"n_components must be in [1, {min(n, d)}]")
         self.mean_ = X.mean(axis=0)
-        _, S, Vt = np.linalg.svd(X - self.mean_, full_matrices=False)
+        Xc = X - self.mean_
+        Xc[:, X.min(axis=0) == X.max(axis=0)] = 0.0
+        _, S, Vt = np.linalg.svd(Xc, full_matrices=False)
         signs = np.sign(Vt[np.arange(len(Vt)), np.abs(Vt).argmax(axis=1)])
         Vt *= signs[:, None]
         var = S**2 / (n - 1)
         k = self.n_components
         self.components_ = Vt[:k]
         self.explained_variance_ = var[:k]
-        self.explained_variance_ratio_ = var[:k] / var.sum()
+        total = var.sum()
+        self.explained_variance_ratio_ = var[:k] / total if total > 0 else np.zeros(k)
         return self
 
     def transform(self, X: Array) -> Array:
@@ -63,9 +74,16 @@ class PCA:
 
 
 def components_for_variance(X: Array, target: float) -> int:
-    """Smallest k whose components explain at least ``target`` of the variance."""
-    ratios = PCA(min(X.shape)).fit(X).explained_variance_ratio_
-    return int(np.searchsorted(np.cumsum(ratios), target) + 1)
+    """Smallest k whose components explain at least ``target`` of the variance.
+
+    Rounding can leave the sum of all ratios just below 1, so 1e-9 of slack is allowed.
+    """
+    if not 0 < target <= 1:
+        raise ValueError(f"target must be in (0, 1], got {target}")
+    ratios = PCA(min(np.shape(X))).fit(X).explained_variance_ratio_
+    if not ratios.any():
+        raise ValueError("X is constant, so there is no variance to explain")
+    return int(np.searchsorted(np.cumsum(ratios), target - 1e-9) + 1)
 
 
 def run_experiment(plot_path: str = "ml/pca_variance.png") -> dict[str, int]:

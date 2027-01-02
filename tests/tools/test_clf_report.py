@@ -51,3 +51,32 @@ def test_cli_json_and_missing_column(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert out["accuracy"] == pytest.approx(2 / 3)
     assert out["confusion"] == [[1, 1], [0, 1]]  # labels sorted: ham, spam
     assert main([str(f)]) == 2  # default y_true/y_pred columns are absent
+
+
+@pytest.mark.parametrize(
+    ("rows", "message"),
+    [
+        ("a,a\nb\n", "line 3: no value for y_pred"),
+        ("a,a\nb,\n", "line 3: no value for y_pred"),
+        ("a,a\nbad, very bad,bad\n", "line 3: more cells than the header"),
+        ("", "non-empty"),
+    ],
+)
+def test_rows_that_cannot_be_scored_are_errors(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], rows: str, message: str
+) -> None:
+    f = tmp_path / "p.csv"
+    f.write_text("y_true,y_pred\n" + rows, encoding="utf-8")
+    assert main([str(f)]) == 2
+    assert message in capsys.readouterr().err
+
+
+def test_reads_excel_files_and_reports_a_missing_one(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    f = tmp_path / "excel.csv"
+    f.write_text("y_true,y_pred\na,a\n", encoding="utf-8-sig")
+    assert main([str(f)]) == 0
+    assert "accuracy: 1.000" in capsys.readouterr().out
+    assert main([str(tmp_path / "missing.csv")]) == 2
+    assert "missing.csv" in capsys.readouterr().err

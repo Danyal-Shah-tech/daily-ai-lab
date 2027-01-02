@@ -117,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
     args = parser.parse_args(argv)
     try:
-        lines = args.file.read_text(encoding="utf-8").splitlines()
+        lines = args.file.read_text(encoding="utf-8-sig").splitlines()
         dupes = find_duplicates(lines, args.threshold)
     except (OSError, ValueError) as err:
         print(f"error: {err}", file=sys.stderr)

@@ -24,7 +24,6 @@ test set is too small to tell. Per-class scores for one model: ``tools.clf_repor
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import sys
 from collections import Counter
@@ -32,6 +31,8 @@ from pathlib import Path
 
 import numpy as np
 from numpy.typing import NDArray
+
+from tools.clf_report import read_columns
 
 Counts = NDArray[np.int64]
 
@@ -101,21 +102,6 @@ def compare(
     }
     p = mcnemar_p(only_a, only_b)
     return {"rows": len(y_true), "only_a": only_a, "only_b": only_b, "p_value": p, **metrics}
-
-
-def read_columns(path: Path, names: list[str]) -> list[list[str]]:
-    """The named CSV columns. Missing columns and empty cells are errors, with the line."""
-    columns: list[list[str]] = [[] for _ in names]
-    with path.open(newline="", encoding="utf-8-sig") as fh:  # Excel writes a byte-order mark
-        reader = csv.DictReader(fh)
-        if missing := [name for name in names if name not in (reader.fieldnames or [])]:
-            raise ValueError(f"no column named {', '.join(missing)} in {path.name}")
-        for row in reader:
-            for column, name in zip(columns, names, strict=True):
-                if not (value := (row[name] or "").strip()):
-                    raise ValueError(f"line {reader.line_num}: no value for {name}")
-                column.append(value)
-    return columns
 
 
 def format_text(result: dict, a: str, b: str) -> str:

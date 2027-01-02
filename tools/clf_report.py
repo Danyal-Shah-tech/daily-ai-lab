@@ -17,6 +17,9 @@ Averages:
 - **micro**: computed from pooled TP/FP/FN; for single-label data it equals accuracy.
 
 A class with no predictions has precision 0 (scikit-learn's ``zero_division=0``).
+
+A row with an empty or missing cell, or with more cells than the header, is an error and not
+a class of its own. Scoring such rows would give a believable but wrong report.
 """
 
 from __future__ import annotations
@@ -80,6 +83,23 @@ def report(y_true: list[str], y_pred: list[str]) -> dict:
     }
 
 
+def read_columns(path: Path, names: list[str]) -> list[list[str]]:
+    """The named columns of a CSV with a header. Errors say which line is at fault."""
+    columns: list[list[str]] = [[] for _ in names]
+    with path.open(newline="", encoding="utf-8-sig") as fh:  # Excel writes a byte-order mark
+        reader = csv.DictReader(fh)
+        if missing := [name for name in names if name not in (reader.fieldnames or [])]:
+            raise ValueError(f"no column named {', '.join(missing)} in {path.name}")
+        for row in reader:
+            if None in row:  # an unquoted comma in a text cell moves all later cells along
+                raise ValueError(f"line {reader.line_num}: more cells than the header")
+            for column, name in zip(columns, names, strict=True):
+                if not (value := (row[name] or "").strip()):
+                    raise ValueError(f"line {reader.line_num}: no value for {name}")
+                column.append(value)
+    return columns
+
+
 def format_text(rep: dict) -> str:
     width = max(8, *(len(lab) for lab in rep["labels"]))
     lines = [f"{'class':<{width}} {'prec':>6} {'rec':>6} {'f1':>6} {'n':>6}"]
@@ -103,13 +123,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--pred", default="y_pred", help="column with predicted labels")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
-    with args.csv.open(newline="", encoding="utf-8") as fh:
-        rows = list(csv.DictReader(fh))
     try:
-        y_true = [r[args.true].strip() for r in rows]
-        y_pred = [r[args.pred].strip() for r in rows]
+        y_true, y_pred = read_columns(args.csv, [args.true, args.pred])
         rep = report(y_true, y_pred)
-    except (KeyError, ValueError) as err:
+    except (OSError, ValueError) as err:
         print(f"error: {err}", file=sys.stderr)
         return 2
     if args.json:

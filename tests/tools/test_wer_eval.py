@@ -68,3 +68,15 @@ def test_curly_vs_straight_punctuation_is_not_an_error() -> None:
     assert s.edits == 0
     [raw] = score_lines(["it’s"], ["it's"], norm=False)
     assert raw.edits == 1  # --no-normalize still sees the difference
+
+
+def test_cli_ignores_a_byte_order_mark_and_reports_a_missing_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ref, hyp = tmp_path / "ref.txt", tmp_path / "hyp.txt"
+    ref.write_text("hello world\ngood day\n", encoding="utf-8-sig")  # as Notepad can save it
+    hyp.write_text("hello world\ngood day\n", encoding="utf-8")
+    assert main([str(ref), str(hyp)]) == 0
+    assert "WER: 0.00%" in capsys.readouterr().out
+    assert main([str(ref), str(tmp_path / "missing.txt")]) == 2
+    assert "missing.txt" in capsys.readouterr().err

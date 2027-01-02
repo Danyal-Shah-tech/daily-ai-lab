@@ -117,3 +117,10 @@ def test_cli_warns_when_threshold_is_too_low_for_the_banding(
     assert "44% of borderline pairs" in capsys.readouterr().err
     assert main([str(src)]) == 0
     assert capsys.readouterr().err == ""
+
+
+def test_cli_drops_a_byte_order_mark(tmp_path: Path) -> None:
+    src, out = tmp_path / "excel.txt", tmp_path / "clean.txt"
+    src.write_text("how are you today\nhow are you today\nsomething else\n", encoding="utf-8-sig")
+    assert main([str(src), "--threshold", "1.0", "--out", str(out)]) == 0
+    assert out.read_text(encoding="utf-8") == "how are you today\nsomething else\n"

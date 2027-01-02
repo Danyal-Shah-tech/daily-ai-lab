@@ -101,12 +101,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
     args = parser.parse_args(argv)
 
-    refs = args.references.read_text(encoding="utf-8").splitlines()
-    hyps = args.hypotheses.read_text(encoding="utf-8").splitlines()
     try:
+        # "utf-8-sig" drops a byte-order mark, which would count as part of the first word.
+        refs = args.references.read_text(encoding="utf-8-sig").splitlines()
+        hyps = args.hypotheses.read_text(encoding="utf-8-sig").splitlines()
         scores = score_lines(refs, hyps, cer=args.cer, norm=not args.no_normalize)
         rate = corpus_rate(scores)
-    except ValueError as err:
+    except (OSError, ValueError) as err:
         print(f"error: {err}", file=sys.stderr)
         return 2
 
